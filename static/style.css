@@ -1,0 +1,190 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: #e2e8f0;
+}
+
+/* Navbar */
+.navbar {
+    padding: 15px 30px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #1e293b;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #94a3b8;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Upload box */
+.upload-box {
+    border: 2px dashed #22c55e;
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    background: rgba(34,197,94,0.1);
+    transform: scale(1.02);
+}
+
+.upload-box input {
+    display: none;
+}
+
+.upload-box label {
+    cursor: pointer;
+    display: block;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Button */
+button {
+    padding: 10px 25px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+/* Error message */
+#errorMsg {
+    color: #ef4444;
+    display: none;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid #1e293b;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Skills */
+.skills span {
+    background: #22c55e;
+    padding: 6px 12px;
+    margin: 5px;
+    border-radius: 10px;
+    display: inline-block;
+    font-size: 0.9rem;
+}
+
+/* Job card */
+.job-card {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #1e293b;
+    transition: all 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    border-color: #22c55e;
+}
+
+/* Highlight best job */
+.top-job {
+    border: 2px solid #22c55e;
+    box-shadow: 0 0 15px rgba(34,197,94,0.4);
+}
+
+/* Badge */
+.badge {
+    background: #22c55e;
+    padding: 4px 10px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 8px 0;
+    font-size: 0.8rem;
+}
+
+/* Job header */
+.job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Score */
+.score {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+/* Progress bar */
+.bar {
+    height: 8px;
+    background: #1e293b;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+    border-radius: 10px;
+    animation: grow 1s ease-out;
+}
+
+@keyframes grow {
+    from { width: 0; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .container {
+        padding: 10px;
+    }
+}
+
+#errorMsg {
+    color: red;
+    display: none;
+    margin-top: 10px;
+}

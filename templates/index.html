@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px auto;
+            width: 70%;
+        }
+
+        .tag {
+            background: #22c55e;
+            padding: 6px 12px;
+            margin: 5px;
+            display: inline-block;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .tag.missing {
+            background: #ef4444;
+        }
+
+        .job {
+            background: #111827;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .job p {
+            margin: 6px 0;
+        }
+
+        pre {
+            background: #111827;
+            padding: 15px;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            text-align: left;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            background: #22c55e;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1> AI Resume Analyzer</h1>
+
+<div class="box">
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="resume" required>
+        <br><br>
+        <button type="submit">Analyze Resume</button>
+    </form>
+</div>
+
+{% if skills %}
+<div class="box">
+    <h2> Extracted Skills</h2>
+    {% for skill in skills %}
+        <span class="tag">{{ skill }}</span>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if text_preview %}
+<div class="box">
+    <h2> Resume Preview</h2>
+    <pre>{{ text_preview }}</pre>
+</div>
+{% endif %}
+
+{% if jobs %}
+<div class="box">
+    <h2> Top Job Matches</h2>
+
+    {% for job, score, label, matched, missing, reason, desc in jobs %}
+    <div class="job">
+
+        <h3>{{ job }}</h3>
+
+        <p><b>{{ label }}</b> | Relevance: {{ (score*100)|round(2) }}%</p>
+
+        <p><b>Why this job?</b> {{ reason }}</p>
+
+        <p><b>Matched Skills:</b></p>
+        {% if matched %}
+            {% for skill in matched %}
+                <span class="tag">{{ skill }}</span>
+            {% endfor %}
+        {% else %}
+            <span>No strong skill match</span>
+        {% endif %}
+
+        <p><b>Missing Skills:</b></p>
+        {% for skill in missing %}
+            <span class="tag missing">{{ skill }}</span>
+        {% endfor %}
+
+        <p><b>About Role:</b></p>
+        <p>{{ desc }}...</p>
+
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if not jobs and skills %}
+<div class="box">
+    <p>No strong matches found. Showing closest roles.</p>
+</div>
+{% endif %}
+
+</body>
+</html>
