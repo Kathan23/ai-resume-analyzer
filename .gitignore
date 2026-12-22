@@ -2,4 +2,7 @@ venv/
 __pycache__/
 *.pyc
 uploads/
+job_embeddings.ptvenv/
+uploads/
 job_embeddings.pt
+__pycache__/
